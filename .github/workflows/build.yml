@@ -14,24 +14,27 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unpack Project ZIP
-    - name: Update index.html
         run: |
-          if [ -f "algy-bergi-hasap-v4.html" ]; then
-            cp -f algy-bergi-hasap-v4.html app/src/main/assets/index.html
-            echo "Taze index.html yerlesdirildi!"
-          fi
-          
-        run: |
-          echo "Depodaki dosyalar:"
+          echo "Depodaky fayllar:"
           ls -la
           ZIP_FILE=$(ls -1 *.zip 2>/dev/null | head -n 1)
           if [ -z "$ZIP_FILE" ]; then
-            echo "HATA: Depoda hic .zip dosyasi bulunamadi!"
+            echo "YALNYS: Depoda .zip fayly tapylmady!"
             exit 1
           fi
-          echo "Acilan ZIP: $ZIP_FILE"
+          echo "Acylan ZIP: $ZIP_FILE"
           unzip -oq "$ZIP_FILE" -x ".github/*"
-          
+
+      - name: Update index.html
+        run: |
+          if [ -f "algy-bergi-hasap-v4.html" ]; then
+            mkdir -p app/src/main/assets
+            cp -f algy-bergi-hasap-v4.html app/src/main/assets/index.html
+            echo "Taze index.html yerlesdirildi!"
+          else
+            echo "Duyidys: algy-bergi-hasap-v4.html tapylmady, ZIP-daki index.html ulanyldy."
+          fi
+
       - name: Apply App Name and Icon
         run: |
           if [ -f "79970.png" ]; then
@@ -46,6 +49,7 @@ jobs:
               convert 79970.png -resize "${size}x${size}!" "app/src/main/res/mipmap-$dir/ic_launcher_round.png"
             done
           fi
+          mkdir -p app/src/main/res/values
           cat > app/src/main/res/values/strings.xml << 'EOF'
           <resources>
               <string name="app_name">HASAP</string>
