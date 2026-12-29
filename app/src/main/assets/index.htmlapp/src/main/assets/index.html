@@ -1,1 +1,461 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#043322">
+<title>ALGY-BERGI HASAP</title>
+<style>
+:root{
+  --bg-dark:#032217;
+  --em-deep:#043826;
+  --em-mid:#076342;
+  --em-bright:#159c65;
+  --surface:#f2f5f3;
+  --white:#ffffff;
+  --ink:#102a20;
+  --muted:#677a71;
+  --line:#e4ece7;
+  --mint-bg:#d6f3e3;
+  --mint-ink:#0b5d3c;
+  --red-bg:#fde4e6;
+  --red-ink:#b91c2b;
+  --shadow:0 10px 28px rgba(3,28,19,.16);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:#02160f;
+  color:var(--ink);
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit}
 
+.app{
+  max-width:460px;
+  margin:0 auto;
+  min-height:100vh;
+  background:var(--surface);
+  position:relative;
+  overflow-x:hidden;
+  box-shadow:0 0 60px rgba(0,0,0,.6);
+}
+
+/* ================= HOME SCREEN ================= */
+.home-screen{
+  min-height:100vh;
+  padding:18px 18px 26px;
+  color:#fff;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:
+    radial-gradient(ellipse 90% 45% at 15% 18%, rgba(28,168,108,.36) 0%, transparent 65%),
+    radial-gradient(ellipse 85% 50% at 90% 62%, rgba(22,148,96,.34) 0%, transparent 62%),
+    radial-gradient(ellipse 110% 45% at 50% 96%, rgba(86,214,154,.45) 0%, transparent 68%),
+    linear-gradient(165deg, #021c13 0%, #053d29 46%, #07593b 80%, #127850 100%);
+  overflow:hidden;
+}
+.home-wave{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.home-top{position:relative;z-index:2}
+.toolbar{display:flex;align-items:center;justify-content:space-between;padding:4px 2px}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  color:#fff;position:relative;transition:background .15s;
+}
+.icon-btn:active{background:rgba(255,255,255,.12)}
+.bell-dot{
+  position:absolute;top:7px;right:8px;width:9px;height:9px;
+  border-radius:50%;background:#ff4b4b;border:2px solid #043222;
+}
+.brand{text-align:center;margin:14px 0 24px}
+.wallet-badge{
+  width:88px;height:88px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#25b476 0%,#085a3a 60%,#042e1e 100%);
+  border:1.5px solid rgba(154,242,199,.45);
+  box-shadow:0 14px 32px rgba(0,18,11,.55), inset 0 2px 10px rgba(255,255,255,.28);
+}
+.brand h1{margin:0;font-size:23px;font-weight:800;letter-spacing:.5px;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.brand p{margin:4px 0 0;font-size:14.5px;color:#cbe8d9;font-weight:450}
+.action-stack{display:grid;gap:15px;position:relative;z-index:2}
+.action-card{
+  width:100%;min-height:122px;border-radius:24px;
+  background:linear-gradient(135deg,#ffffff 0%,#edf7f1 100%);
+  color:#0c261c;display:grid;grid-template-columns:108px 1fr 48px;
+  align-items:center;text-align:left;padding:0;overflow:hidden;
+  box-shadow:0 12px 28px rgba(0,22,14,.34);
+  border:1px solid rgba(255,255,255,.85);transition:transform .14s;
+}
+.action-card:active{transform:scale(.985)}
+.action-art{
+  height:100%;display:grid;place-items:center;border-radius:22px 44px 44px 22px;
+  background:linear-gradient(145deg,#33c882 0%,#09764a 65%,#054a2e 100%);
+  box-shadow:6px 0 18px rgba(6,84,52,.22);padding:10px;
+}
+.action-card.debt .action-art{
+  background:linear-gradient(145deg,#ff8c8c 0%,#d93845 65%,#9e1925 100%);
+  box-shadow:6px 0 18px rgba(175,30,45,.22);
+}
+.action-text{padding:14px 8px 14px 16px}
+.action-text strong{display:block;font-size:21px;font-weight:850;letter-spacing:.3px;color:#0a2219}
+.action-text small{display:block;font-size:13.5px;color:#385146;margin-top:3px}
+.action-text small b{color:#0c261c;font-weight:750}
+.action-go{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:#ccefd9;color:#08603c;margin-right:14px;justify-self:end;
+}
+.action-card.debt .action-go{background:#fbd8db;color:#b91c2b}
+.shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px;position:relative;z-index:2}
+.shortcut-btn{
+  background:rgba(241,252,246,.92);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:13px 4px 11px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  color:#113626;font-size:11.5px;font-weight:650;
+  box-shadow:0 8px 20px rgba(0,25,16,.2);transition:transform .12s;
+}
+.shortcut-btn:active{transform:scale(.96)}
+
+/* ================= SUBPAGES / LEDGER ================= */
+.sub-screen{min-height:100vh;background:var(--surface);display:flex;flex-direction:column}
+.sub-header{background:linear-gradient(160deg,#032d1e 0%,#065639 55%,#0b724c 100%);color:#fff;padding:14px 16px 26px}
+.sub-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sub-topbar h2{margin:0;font-size:18px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.sub-tools{display:flex;align-items:center;gap:4px}
+.hero-card{
+  border-radius:20px;padding:16px;
+  background:linear-gradient(125deg,rgba(25,156,101,.52) 0%,rgba(6,88,57,.78) 100%);
+  border:1px solid rgba(132,238,186,.38);
+  box-shadow:0 10px 24px rgba(0,22,14,.28);
+  display:grid;grid-template-columns:86px 1fr;align-items:center;gap:14px;
+}
+.hero-card.debt-hero{
+  background:linear-gradient(125deg,rgba(217,64,78,.58) 0%,rgba(122,22,34,.82) 100%);
+  border-color:rgba(255,175,180,.4);
+}
+.hero-art{display:grid;place-items:center}
+.hero-info small{display:block;font-size:12.5px;color:#d3f4e3}
+.hero-info strong{display:block;font-size:24px;font-weight:850;line-height:1.15;margin:2px 0 11px}
+.hero-add-btn{
+  background:#ffffff;color:#085d3c;font-weight:750;font-size:13.5px;
+  padding:9px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
+  box-shadow:0 4px 12px rgba(0,20,12,.2);
+}
+.debt-hero .hero-add-btn{color:#a81c29}
+.sheet{flex:1;background:var(--surface);border-radius:26px 26px 0 0;margin-top:-14px;padding:14px 14px 28px}
+.search-bar{margin-bottom:12px;display:flex;gap:8px}
+.search-bar input{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;outline:none}
+.search-bar input:focus{border-color:var(--em-bright)}
+.filter-chips{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:650;background:#e5eee9;color:#2b4d3e}
+.chip.active{background:#076342;color:#fff}
+
+.person-card{
+  background:#fff;border-radius:18px;padding:13px 12px;margin-bottom:10px;
+  display:grid;grid-template-columns:42px 1fr auto 16px;align-items:center;gap:11px;
+  box-shadow:0 3px 12px rgba(10,38,26,.05);border:1px solid #ebf0ed;
+  cursor:pointer;transition:transform .12s;
+}
+.person-card:active{transform:scale(.99)}
+.avatar{
+  width:42px;height:42px;border-radius:50%;background:#2d9d67;color:#fff;
+  font-weight:800;font-size:17px;display:grid;place-items:center;flex-shrink:0;
+}
+.avatar.debt{background:#d44450}
+.avatar.exp{background:#4b6b5c}
+.p-mid{min-width:0}
+.p-name{font-size:15.5px;font-weight:750;color:#11291f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-meta{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.bal-pill{
+  background:var(--mint-bg);color:var(--mint-ink);font-size:12px;font-weight:800;
+  padding:4px 10px;border-radius:999px;white-space:nowrap;
+}
+.bal-pill.debt{background:var(--red-bg);color:var(--red-ink)}
+.bal-pill.done{background:#e7ece9;color:#4f645a}
+.p-sub{font-size:11.5px;color:#4f6359;font-weight:500;white-space:nowrap}
+.p-quick{
+  background:#076342;color:#fff;font-size:11.5px;font-weight:750;
+  padding:5px 10px;border-radius:999px;margin-top:2px;white-space:nowrap;
+}
+.p-quick.debt{background:#b91c2b}
+.p-chev{color:#97a89f;display:grid;place-items:center}
+
+/* ================= GENERAL UI ================= */
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(10,38,26,.04)}
+.btn{padding:11px 16px;border-radius:12px;background:#076342;color:#fff;font-weight:700;font-size:14px}
+.btn.secondary{background:var(--mint-bg);color:var(--mint-ink)}
+.btn.danger{background:var(--red-bg);color:var(--red-ink)}
+.btn.ghost{background:#fff;color:#076342;border:1px solid #d5e3db}
+.btn.sm{padding:8px 12px;font-size:12.5px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:5px;margin:11px 0}
+.field label{font-size:13px;font-weight:650;color:#243d32}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid #d7e3dc;border-radius:12px;padding:11px 12px;
+  background:#fff;color:var(--ink);outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#159c65}
+.field textarea{min-height:70px;resize:vertical}
+.radio-row{display:flex;gap:8px;flex-wrap:wrap}
+.choice{display:flex;align-items:center;gap:7px;background:#f6faf7;border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:13.5px}
+.choice input{accent-color:#076342}
+.stat{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.stat:last-child{border:0}
+.green{color:#0b7349}
+.red{color:#c02835}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.empty{text-align:center;padding:34px 16px;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:15px;margin:8px 0 4px}
+.notice{padding:11px 13px;background:#fff8e1;border:1px solid #f2e3b0;border-radius:12px;color:#725a15;font-size:12.5px;margin:10px 0}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--mint-bg);color:var(--mint-ink)}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+.hidden{display:none!important}
+
+/* ================= DRAWER & MODAL ================= */
+.drawer-back{position:fixed;inset:0;background:rgba(2,20,14,.62);z-index:20;display:flex;justify-content:flex-start}
+.drawer{width:min(290px,82vw);height:100%;background:#fff;padding:22px 16px;display:flex;flex-direction:column;box-shadow:10px 0 35px rgba(0,0,0,.3)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.drawer-nav{display:grid;gap:6px}
+.drawer-nav button{text-align:left;padding:12px 13px;border-radius:13px;font-weight:650;font-size:14.5px;color:#18362a;display:flex;align-items:center;gap:11px}
+.drawer-nav button.active{background:var(--mint-bg);color:var(--mint-ink)}
+.drawer-nav button:active{background:#edf5f0}
+.modalback{position:fixed;inset:0;background:rgba(2,22,15,.65);display:flex;align-items:flex-end;justify-content:center;z-index:25;padding:10px}
+.modal{background:#fff;width:min(440px,100%);max-height:90vh;overflow:auto;border-radius:24px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal h3{margin:0 0 12px;font-size:18px}
+.close{float:right;background:#eef4f0;color:#1b3b2d;border-radius:50%;width:32px;height:32px;font-size:18px;display:grid;place-items:center}
+.pay-hist{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.pay-item{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+
+/* ================= PIN & TOAST ================= */
+.pin-screen{position:fixed;inset:0;background:linear-gradient(155deg,#021d14,#065739);z-index:40;display:grid;place-items:center;padding:22px;color:#fff}
+.pinbox{width:min(330px,100%);text-align:center}
+.pinbox input{width:100%;padding:15px;text-align:center;font-size:26px;letter-spacing:12px;border:0;border-radius:14px;margin:14px 0;background:#fff;color:#0a2a1e}
+.pinbox button{width:100%;padding:13px;border-radius:13px;background:#22b573;color:#fff;font-weight:800;font-size:15px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0a2e20;color:#fff;padding:10px 18px;border-radius:999px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:13px;white-space:nowrap}
+.printhead{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000;font-size:12pt}
+  .app{max-width:none;box-shadow:none;background:#fff}
+  .sub-header,.no-print,.btn,.modalback,.pin-screen,.drawer-back,.toast{display:none!important}
+  .sheet{margin:0;padding:0;border-radius:0;background:#fff}
+  .panel{box-shadow:none;border:1px solid #cfd8d3;border-radius:8px;break-inside:avoid;margin-bottom:12px}
+  .printhead{display:block;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #076342}
+  .printhead h2{margin:0 0 4px;font-size:18pt;color:#076342}
+  .printhead p{margin:2px 0;font-size:10.5pt;color:#333}
+  table{font-size:10.5pt}
+  th,td{padding:7px 6px;border-bottom:1px solid #d9e2dd}
+}
+</style>
+</head>
+<body>
+<div class="app" id="view"></div>
+<div id="drawerroot"></div>
+<div id="modalroot"></div>
+<div id="toast" class="toast hidden"></div>
+
+<div id="pinScreen" class="pin-screen hidden">
+  <div class="pinbox">
+    <div class="wallet-badge" style="width:74px;height:74px;margin-bottom:14px">
+      <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="8" y="18" width="44" height="32" rx="8" fill="#f7e39c"/><path d="M12 18l30-8a4 4 0 0 1 5 3.8V18H12z" fill="#d9b452"/><rect x="38" y="29" width="18" height="12" rx="6" fill="#d9b452"/><circle cx="44" cy="35" r="3" fill="#063d28"/></svg>
+    </div>
+    <h2 id="pinTitle" style="margin:0 0 4px">PIN kody giriziň</h2>
+    <small id="pinHint" style="color:#c6e5d5">4 belgili PIN koduňyzy giriziň</small>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+    <button id="pinSubmit">Dowam et</button>
+    <p id="pinError" style="color:#ffb3b8;font-size:13px;min-height:18px"></p>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const STORE_KEY = 'algyBergiData';
+const STORE_BACKUP_KEY = 'algyBergiData_backup';
+const IDB_NAME = 'hasapPersistentDB';
+const IDB_STORE = 'state';
+const CURRENCIES = { TRY: '₺', TMT: 'TMT', USD: '$', EUR: '€' };
+const cur = () => CURRENCIES[data.settings?.currency || 'TRY'] || '₺';
+
+function uid() {
+  try {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+  } catch {}
+  return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+}
+
+function fmtNum(n) {
+  const num = Number(n || 0);
+  const hasDec = Math.abs(num % 1) > 0.001;
+  return num.toLocaleString('ru-RU', {
+    minimumFractionDigits: hasDec ? 2 : 0,
+    maximumFractionDigits: 2
+  });
+}
+function fmtMoney(n) {
+  const c = cur();
+  const s = fmtNum(n);
+  return c === 'TMT' ? `${s} TMT` : `${c}${s}`;
+}
+function fmtDate(iso) {
+  if (!iso || iso.length < 10) return iso || '';
+  const [y, m, d] = iso.slice(0, 10).split('-');
+  return `${d}.${m}.${y}`;
+}
+const today = () => new Date().toISOString().slice(0, 10);
+const defaultData = { pin: null, records: [], banks: [], payments: [], settings: { currency: 'TRY' } };
+
+function normalizeData(raw) {
+  const base = JSON.parse(JSON.stringify(defaultData));
+  if (!raw || typeof raw !== 'object') return base;
+  return {
+    ...base,
+    ...raw,
+    records: Array.isArray(raw.records) ? raw.records : [],
+    banks: Array.isArray(raw.banks) ? raw.banks : [],
+    payments: Array.isArray(raw.payments) ? raw.payments : [],
+    settings: { ...base.settings, ...(raw.settings || {}) }
+  };
+}
+
+function hasAnyContent(d) {
+  return Boolean(d && ((d.records && d.records.length) || (d.banks && d.banks.length) || (d.payments && d.payments.length) || d.pin));
+}
+
+function loadFromLocalStorage() {
+  for (const k of [STORE_KEY, STORE_BACKUP_KEY]) {
+    try {
+      const txt = localStorage.getItem(k);
+      if (txt) {
+        const parsed = normalizeData(JSON.parse(txt));
+        if (hasAnyContent(parsed) || k === STORE_KEY) return parsed;
+      }
+    } catch {}
+  }
+  return normalizeData(null);
+}
+
+function openIDB() {
+  return new Promise((resolve, reject) => {
+    try {
+      if (!window.indexedDB) return reject(new Error('No IDB'));
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    } catch (e) {
+      reject(e);
+    }
+  });
+}
+
+async function idbSave(obj) {
+  try {
+    const db = await openIDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(obj, 'main');
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  } catch {}
+}
+
+async function idbLoad() {
+  try {
+    const db = await openIDB();
+    const res = await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).get('main');
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+    db.close();
+    return res ? normalizeData(res) : null;
+  } catch {
+    return null;
+  }
+}
+
+let data = loadFromLocalStorage();
+let page = 'home';
+let showSearch = false;
+let searchQuery = '';
+let filterMode = 'all';
+let reportStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().slice(0, 10);
+let reportEnd = today();
+
+function save() {
+  const json = JSON.stringify(data);
+  try { localStorage.setItem(STORE_KEY, json); } catch {}
+  try { localStorage.setItem(STORE_BACKUP_KEY, json); } catch {}
+  idbSave(data);
+}
+
+// Persistent storage request & restore from IndexedDB if localStorage was wiped
+(async function initPersistence() {
+  try {
+    if (navigator.storage && typeof navigator.storage.persist === 'function') {
+      navigator.storage.persist().catch(() => {});
+    }
+  } catch {}
+  if (!hasAnyContent(data)) {
+    const idbData = await idbLoad();
+    if (idbData && hasAnyContent(idbData)) {
+      data = idbData;
+      try {
+        const json = JSON.stringify(data);
+        localStorage.setItem(STORE_KEY, json);
+        localStorage.setItem(STORE_BACKUP_KEY, json);
+      } catch {}
+      setupPin();
+      render();
+      toast('Maglumatlar dikeldildi');
+    }
+  }
+})();
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.add('hidden'), 2200);
+}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function paid(id) {
+  return data.payments.filter(p => p.recordId === id).reduce((s, p) => s + Number(p.amount), 0);
+}
+function remaining(r) {
+  return Math.max(0, Number(r.amount) - paid(r.id));
+}
+function typeLabel(t) {
+  return t === 'ALGYM' ? 'ALGYM' : t === 'BERGIM' ? 'BERGIM' : 'HARÇLANAN';
+}
+function setPage(p) {
+  page = p;
+  showSearch = false;
+  searchQuery = '';
+  filterMode = 'all';
+  render();
+}
+
+const SVG = {
+  menu: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`,
+  bell: `<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 
