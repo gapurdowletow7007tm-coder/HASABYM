@@ -27,12 +27,12 @@ jobs:
 
       - name: Update index.html
         run: |
-          if [ -f "algy-bergi-hasap-v6.html" ]; then
+          if [ -f "algy-bergi-hasap-v13.html" ]; then
             mkdir -p app/src/main/assets
-            cp -f algy-bergi-hasap-v6.html app/src/main/assets/index.html
+            cp -f algy-bergi-hasap-v13.html app/src/main/assets/index.html
             echo "Taze index.html yerlesdirildi!"
           else
-            echo "Duyidys: algy-bergi-hasap-v6.html tapylmady, ZIP-daki index.html ulanyldy."
+            echo "Duyidys: algy-bergi-hasap-v13.html tapylmady, ZIP-daki index.html ulanyldy."
           fi
 
       - name: Apply App Name and Icon
